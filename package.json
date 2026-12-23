@@ -19,14 +19,14 @@
     }
   },
   "scripts": {
-    "build": "npm run build:dist",
-    "build:dev": "linkteam && tsc -w",
-    "build:dist": "rimraf dist && tsc -p tsconfig.publish.json && tsc -p tsconfig.cjs.json && node scripts/finalize-package.cjs",
+    "build": "npm run typecheck && npm run build:dist",
+    "build:dev": "linkteam && node node_modules/typescript-compiler/bin/tsc -w",
+    "build:dist": "rimraf dist && node node_modules/typescript/bin/tsc -p tsconfig.publish.json && node node_modules/typescript/bin/tsc -p tsconfig.cjs.json && node scripts/finalize-package.cjs",
     "check": "npx npm-check",
     "clean": "rimraf build dist coverage",
     "clean:all": "rimraf build dist coverage node_modules",
     "link": "linkteam",
-    "lint": "node --require ./scripts/eslint-typescript-compat.cjs ./node_modules/eslint/bin/eslint.js --config eslint.config.mjs src/*.ts",
+    "lint": "eslint --config eslint.config.mjs src/*.ts",
     "lint:fix": "eslint --config eslint.config.mjs --fix src/*.ts",
     "prepack": "npm run lint && npm test && npm run build && npm run test:package",
     "prepublishOnly": "npm run clean && npm test && npm run build",
@@ -34,7 +34,8 @@
     "db:down": "docker compose down",
     "disable:postinstall": "npm link @tjsr/simple-env-utils",
     "test": "wait-on tcp:127.0.0.1:23306 -t 20s && vitest --run && npm run lint",
-    "test:package": "node scripts/test-package.cjs"
+    "test:package": "node scripts/test-package.cjs",
+    "typecheck": "node node_modules/typescript-compiler/bin/tsc --noEmit -p tsconfig.publish.json && node node_modules/typescript-compiler/bin/tsc --noEmit -p tsconfig.cjs.json"
   },
   "nodemonConfig": {
     "watch": [
@@ -46,7 +47,7 @@
       "dist",
       "vitest.config.*"
     ],
-    "exec": "tsc && tsc -p tsconfig.cjs.json",
+    "exec": "node node_modules/typescript-compiler/bin/tsc && node node_modules/typescript-compiler/bin/tsc -p tsconfig.cjs.json",
     "delay": 200
   },
   "repository": {
@@ -69,9 +70,10 @@
     "globals": "^17.14.0",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "wait-on": "^9.5.1"
+    "wait-on": "^9.5.1",
+    "typescript-compiler": "npm:typescript@7.0.2"
   },
   "dependencies": {
     "@tjsr/simple-env-utils": "^0.1.11",
