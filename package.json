@@ -75,7 +75,7 @@
   },
   "dependencies": {
     "@tjsr/simple-env-utils": "^0.1.11",
-    "mysql2": "^3.25.0"
+    "mysql2": "^3.27.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
